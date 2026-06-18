@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AmBlackKnighT · KnighTPlayzZz</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- CSS variables – dark charcoal with #3A9D5B accent ----- */
+    :root {
+      --bg-primary: #1B1C1D;      /* overall dark charcoal */
+      --bg-center: #151515;       /* darkest center */
+      --bg-bottom: #222322;       /* slightly lighter bottom edge */
+      --bg-glass: rgba(27, 28, 29, 0.75);
+      --text-primary: #f0f0f0;
+      --text-secondary: #b0b0b0;
+      --accent: #3A9D5B;          /* vibrant green from center pixel */
+      --accent-hover: #3CA05F;    /* slightly brighter green */
+      --accent-glow: rgba(58, 157, 91, 0.4);
+      --card-bg: rgba(30, 30, 30, 0.7);
+      --border-glass: rgba(255, 255, 255, 0.06);
+      --shadow-heavy: 0 12px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      min-height: 100vh;
+      /* gradient: center dark -> bottom lighter */
+      background: radial-gradient(ellipse at 50% 40%, #151515 0%, #1B1C1D 60%, #222322 100%);
+      background-attachment: fixed;
+    }
+
+    /* ----- Announcement Bar ----- */
+    .announcement-bar {
+      background: var(--accent);
+      color: #0b0b0b;
+      text-align: center;
+      padding: 10px 20px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      position: relative;
+      z-index: 1000;
+    }
+    .announcement-bar a {
+      color: #0b0b0b;
+      text-decoration: underline;
+      font-weight: 700;
+    }
+    .announcement-bar i {
+      margin-right: 6px;
+    }
+
+    /* ----- glass-morphism navbar (fixed) ----- */
+    .navbar {
+      position: fixed;
+      top: 40px; /* offset for announcement bar */
+      left: 0;
+      width: 100%;
+      z-index: 999;
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      border-bottom: 1px solid var(--border-glass);
+      padding: 0.8rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+      transition: background 0.2s;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo span {
+      color: var(--accent);
+    }
+    .logo-badge {
+      font-size: 0.65rem;
+      background: var(--accent);
+      color: #0b0b0b;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: 0.25s ease;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 2px;
+      background: var(--accent);
+      transition: 0.3s;
+    }
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    .nav-links .nav-highlight {
+      background: var(--accent);
+      color: #0b0b0b !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 25px;
+      font-weight: 700;
+    }
+    .nav-links .nav-highlight:hover {
+      background: var(--accent-hover);
+      color: #0b0b0b !important;
+    }
+    .nav-links .nav-highlight::after {
+      display: none;
+    }
+
+    /* hamburger (mobile) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+      background: transparent;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 28px;
+      height: 3px;
+      background: var(--text-primary);
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    /* --- responsive nav --- */
+    @media (max-width: 768px) {
+      .navbar {
+        top: 0;
+      }
+      .announcement-bar {
+        display: none;
+      }
+      .hamburger {
+        display: flex;
+      }
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--bg-glass);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        flex-direction: column;
+        padding: 1.8rem 0;
+        gap: 1.5rem;
+        border-top: 1px solid var(--border-glass);
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: 0.3s ease-in-out;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .nav-links.active {
+        transform: scaleY(1);
+        opacity: 1;
+        pointer-events: all;
+      }
+    }
+
+    /* ----- sections ----- */
+    section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* hero */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 2rem 2rem 2rem 2rem;
+      background: transparent;
+      border-bottom: 1px solid #2a2a2a;
+      margin-bottom: 1rem;
+      margin-top: 80px;
+    }
+    .hero h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+    .hero h1 .highlight {
+      color: var(--accent);
+      text-shadow: 0 0 20px var(--accent-glow);
+    }
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 650px;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+    .hero p strong {
+      color: var(--accent);
+    }
+    .hero-promo {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+      padding: 1rem 1.5rem;
+      background: rgba(58, 157, 91, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 15px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+    }
+    .hero-promo i {
+      color: var(--accent);
+      font-size: 1.3rem;
+    }
+    .hero-promo a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .hero-promo a:hover {
+      text-decoration: underline;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 2.2rem;
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: 0.25s ease;
+      cursor: pointer;
+      background: rgba(58, 157, 91, 0.05);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0b0b;
+      border: 2px solid var(--accent);
+      font-weight: 700;
+    }
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--accent);
+      transform: scale(1.05);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #0b0b0b;
+      transform: scale(1.05);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+    .btn i {
+      font-size: 1.1rem;
+    }
+
+    /* headings */
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 2.2rem;
+      border-left: 6px solid var(--accent);
+      padding-left: 1rem;
+      color: var(--text-primary);
+    }
+    .section-title i {
+      color: var(--accent);
+    }
+
+    /* ----- custom CTA section ----- */
+    .cta-section {
+      background: linear-gradient(135deg, rgba(58, 157, 91, 0.15), rgba(58, 157, 91, 0.05));
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      padding: 2.5rem;
+      text-align: center;
+      margin: 2rem auto;
+      max-width: 900px;
+    }
+    .cta-section h3 {
+      font-size: 1.8rem;
+      color: var(--text-primary);
+      margin-bottom: 0.8rem;
+    }
+    .cta-section h3 i {
+      color: var(--accent);
+    }
+    .cta-section p {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+    .cta-section .btn-cta {
+      background: var(--accent);
+      color: #0b0b0b;
+      padding: 1rem 3rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: 0.3s;
+    }
+    .cta-section .btn-cta:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px var(--accent-glow);
+    }
+
+    /* ----- video feed (rss2json) ----- */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .video-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(4px);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-glass);
+      transition: 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+    .video-card:hover {
+      transform: scale(1.02) translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.7);
+    }
+    .video-thumb {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #1e1e1e;
+      position: relative;
+      overflow: hidden;
+    }
+    .video-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.3s;
+    }
+    .video-card:hover .video-thumb img {
+      transform: scale(1.03);
+    }
+    .video-info {
+      padding: 1.2rem 1.2rem 1.5rem;
+    }
+    .video-info h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .video-info a {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .video-info a:hover {
+      color: var(--accent);
+    }
+    .video-meta {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    .video-meta i {
+      color: var(--accent);
+      margin-right: 4px;
+    }
+
+    /* about & stats */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      text-align: center;
+      background: var(--card-bg);
+      padding: 2rem 1.5rem;
+      border-radius: 28px;
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--border-glass);
+    }
+    .stat-item {
+      padding: 0.5rem;
+    }
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.5px;
+    }
+    .about-text {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+    }
+    .about-text strong {
+      color: var(--text-primary);
+    }
+    .about-text .accent-text {
+      color: var(--accent);
+    }
+    .about-links {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .about-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--accent);
+      border-radius: 25px;
+      transition: 0.3s;
+      font-size: 0.9rem;
+    }
+    .about-link:hover {
+      background: var(--accent);
+      color: #0b0b0b;
+    }
+
+    /* contact form */
+    .contact-form {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 2.2rem 2.5rem;
+      border-radius: 32px;
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-glass);
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+      color: var(--text-secondary);
+    }
+    .form-group label i {
+      color: var(--accent);
+      margin-right: 6px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid #333;
+      border-radius: 30px;
+      color: white;
+      font-size: 1rem;
+      transition: 0.25s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+      border-radius: 20px;
+    }
+    .btn-submit {
+      background: var(--accent);
+      border: none;
+      color: #0b0b0b;
+      font-weight: 700;
+      padding: 0.9rem 2.5rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.25s;
+      width: 100%;
+    }
+    .btn-submit:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 30px var(--accent-glow);
+      background: var(--accent-hover);
+    }
+    .btn-submit i {
+      margin-right: 8px;
+    }
+
+    /* footer */
+    .footer {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      border-top: 1px solid #222;
+      margin-top: 2rem;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: 0.25s;
+    }
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 1.8rem;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .social-icons a {
+      color: var(--text-secondary);
+      font-size: 1.8rem;
+      transition: 0.25s;
+      display: inline-block;
+    }
+    .social-icons a:hover {
+      color: var(--accent);
+      transform: scale(1.2) rotate(-4deg);
+    }
+    .footer p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    .footer span {
+      color: var(--accent);
+    }
+    .footer .heart {
+      color: var(--accent);
+    }
+
+    /* floating action button */
+    .fab-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--accent);
+      color: #0b0b0b;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 20px var(--accent-glow);
+      z-index: 998;
+      transition: 0.3s;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .fab-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 30px var(--accent-glow);
+    }
+
+    /* utilities */
+    .text-center { text-align: center; }
+    .mt-2 { margin-top: 1.8rem; }
+
+    /* mobile */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.7rem; }
+      .hero p { font-size: 1.1rem; }
+      .hero { margin-top: 60px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(3, 1fr); }
+      .contact-form { padding: 1.8rem; }
+      .section-title { font-size: 1.8rem; }
+      .video-grid { grid-template-columns: 1fr; }
+      .cta-section { padding: 1.5rem; }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 2.1rem; }
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar (custom text/link) -->
+  <div class="announcement-bar">
+    <i class="fas fa-bullhorn"></i> 
+    🎮 <strong>LIVE NOW:</strong> Join our tournament stream! 
+    <a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank">
+      Watch here <i class="fas fa-arrow-right"></i>
+    </a>
+  </div>
+
+  <!-- fixed glass navbar -->
+  <nav class="navbar" role="navigation">
+    <div class="logo">
+      <span>Am</span>Black<span>KnighT</span>
+      <span class="logo-badge">PRO</span>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <!-- Custom nav link -->
+      <li><a href="#join" class="nav-highlight">Join Community</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO section -->
+  <section id="hero" class="hero">
+    <h1>Am<span class="highlight">BlackKnighT</span></h1>
+    <p>Competitive gaming &amp; esports — strategies, tournaments, and the thrill of victory. <br>Welcome to <strong>KnighTPlayzZz</strong>.</p>
+    
+    <!-- Custom promo text/link in hero -->
+    <div class="hero-promo">
+      <i class="fas fa-trophy"></i>
+      <span>Next tournament starts in 2 days! 
+        <a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank">Register now →</a>
+      </span>
+    </div>
+    
+    <div class="hero-buttons">
+      <a href="#videos" class="btn btn-primary"><i class="fab fa-youtube"></i> Latest Plays</a>
+      <a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank" class="btn btn-outline"><i class="fab fa-youtube"></i> Subscribe</a>
+    </div>
+  </section>
+
+  <!-- Custom CTA Section (between hero and videos) -->
+  <section id="join" class="cta-section">
+    <h3><i class="fas fa-users"></i> Join the KnighTPlayzZz Army</h3>
+    <p>Get exclusive access to strategies, behind-the-scenes content, and connect with fellow gamers.</p>
+    <a href="https://discord.gg/YOUR-DISCORD-LINK" target="_blank" class="btn-cta">
+      <i class="fab fa-discord"></i> Join Our Discord
+    </a>
+    <p style="margin-top: 1rem; font-size: 0.85rem;">
+      Already a member? 
+      <a href="#" style="color: var(--accent);">Check your perks →</a>
+    </p>
+  </section>
+
+  <!-- VIDEO FEED -->
+  <section id="videos">
+    <h2 class="section-title"><i class="fab fa-youtube"></i> latest videos</h2>
+    <div id="videoContainer" class="video-grid">
+      <div class="text-center" style="grid-column:1/-1; color: var(--text-secondary);">Loading videos …</div>
+    </div>
+  </section>
+
+  <!-- ABOUT + stats -->
+  <section id="about">
+    <h2 class="section-title">about the channel</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p><strong>KnighTPlayzZz</strong> is the ultimate hub for competitive gamers and esports enthusiasts. From pro strategies to community tournaments, we bring the heat. Join our vibrant community and level up your game.</p>
+        <p style="margin-top: 1.2rem;"><i class="fas fa-gamepad" style="color:var(--accent);"></i> &nbsp; AmBlackKnighT · competitive gaming · esports</p>
+        
+        <!-- Custom links in about section -->
+        <div class="about-links">
+          <a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank" class="about-link">
+            <i class="fas fa-play-circle"></i> More Videos
+          </a>
+          <a href="#" class="about-link">
+            <i class="fas fa-tshirt"></i> Merch Store
+          </a>
+          <a href="#" class="about-link">
+            <i class="fas fa-star"></i> Become a Sponsor
+          </a>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat-item"><span class="stat-number">12.5K</span><span class="stat-label">Subscribers</span></div>
+        <div class="stat-item"><span class="stat-number">86</span><span class="stat-label">Videos</span></div>
+        <div class="stat-item"><span class="stat-number">240K</span><span class="stat-label">Total views</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT form -->
+  <section id="contact">
+    <h2 class="section-title">contact</h2>
+    <div class="contact-form">
+      <form id="contactForm" onsubmit="event.preventDefault(); alert('📬 Thanks for reaching out! AmBlackKnighT will respond.');">
+        <div class="form-group">
+          <label for="name"><i class="far fa-user"></i> Name</label>
+          <input type="text" id="name" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label for="email"><i class="far fa-envelope"></i> Email</label>
+          <input type="email" id="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="message"><i class="far fa-comment"></i> Message</label>
+          <textarea id="message" placeholder="Send a message to AmBlackKnighT ..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Send</button>
+      </form>
+      <!-- Custom text below form -->
+      <p style="text-align: center; margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+        <i class="fas fa-clock" style="color: var(--accent);"></i> 
+        Response time: usually within 24 hours | 
+        <a href="#" style="color: var(--accent);">Business inquiries</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER with extra links -->
+  <footer class="footer">
+    <!-- Custom footer links -->
+    <div class="footer-links">
+      <a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank">YouTube</a>
+      <a href="#">Merchandise</a>
+      <a href="#">Sponsorships</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">FAQ</a>
+    </div>
+    
+    <div class="social-icons">
+      <a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="#" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" target="_blank" aria-label="Twitch"><i class="fab fa-twitch"></i></a>
+      <a href="#" target="_blank" aria-label="Discord"><i class="fab fa-discord"></i></a>
+    </div>
+    
+    <p>&copy; 2026 <span>AmBlackKnighT</span> · KnighTPlayzZz · built with <i class="fas fa-heart heart"></i></p>
+    
+    <!-- Custom text in footer -->
+    <p style="margin-top: 0.8rem; font-size: 0.8rem; color: var(--text-secondary);">
+      <i class="fas fa-map-marker-alt" style="color: var(--accent);"></i> 
+      Gaming worldwide | 
+      <a href="#" style="color: var(--accent);">Partner with us</a>
+    </p>
+  </footer>
+
+  <!-- Floating Action Button (custom link) -->
+  <a href="https://discord.gg/YOUR-DISCORD-LINK" target="_blank" class="fab-float" title="Join Discord">
+    <i class="fab fa-discord"></i>
+  </a>
+
+  <script>
+    (function() {
+      "use strict";
+
+      // ----- HAMBURGER toggle -----
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+      if (hamburger && navLinks) {
+        hamburger.addEventListener('click', function(e) {
+          e.stopPropagation();
+          navLinks.classList.toggle('active');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+          });
+        });
+        document.addEventListener('click', function(e) {
+          if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+            navLinks.classList.remove('active');
+          }
+        });
+      }
+
+      // ----- RSS to JSON: fetch latest 3 videos from channel -----
+      const RSS_URL = `https://www.youtube.com/feeds/videos.xml?user=KnighTPlayzZz001`;
+      const API_URL = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(RSS_URL)}`;
+
+      const container = document.getElementById('videoContainer');
+
+      fetch(API_URL)
+        .then(res => {
+          if (!res.ok) throw new Error('Network error');
+          return res.json();
+        })
+        .then(data => {
+          if (data.status !== 'ok' || !data.items || data.items.length === 0) {
+            throw new Error('No items or invalid feed');
+          }
+          const items = data.items.slice(0, 3);
+          renderVideos(items);
+        })
+        .catch(err => {
+          console.warn('RSS fetch error, using fallback:', err);
+          container.innerHTML = `
+            <div class="video-card">
+              <div class="video-thumb" style="background:#222; display:flex; align-items:center; justify-content:center; color:var(--accent); font-size:3rem;"><i class="fab fa-youtube"></i></div>
+              <div class="video-info"><h4><a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank">Watch on YouTube</a></h4><div class="video-meta"><span><i class="fas fa-eye"></i> live</span><span><i class="fas fa-calendar"></i> now</span></div></div>
+            </div>
+            <div class="video-card">
+              <div class="video-thumb" style="background:#222; display:flex; align-items:center; justify-content:center; color:var(--accent); font-size:3rem;"><i class="fab fa-youtube"></i></div>
+              <div class="video-info"><h4><a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank">KnighTPlayzZz live</a></h4><div class="video-meta"><span><i class="fas fa-eye"></i> featured</span><span><i class="fas fa-calendar"></i> recent</span></div></div>
+            </div>
+            <div class="video-card">
+              <div class="video-thumb" style="background:#222; display:flex; align-items:center; justify-content:center; color:var(--accent); font-size:3rem;"><i class="fab fa-youtube"></i></div>
+              <div class="video-info"><h4><a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank">New video</a></h4><div class="video-meta"><span><i class="fas fa-eye"></i> upcoming</span><span><i class="fas fa-calendar"></i> soon</span></div></div>
+            </div>
+          `;
+        });
+
+      function renderVideos(items) {
+        let html = '';
+        items.forEach(item => {
+          let videoId = '';
+          if (item.guid) {
+            const match = item.guid.match(/(?:v=|youtu\.be\/|\/video\/)([a-zA-Z0-9_-]{11})/);
+            if (match) videoId = match[1];
+          }
+          const thumb = videoId ? `https://img.youtube.com/vi/${videoId}/mqdefault.jpg` : '';
+          const link = item.link || `https://www.youtube.com/@KnighTPlayzZz001`;
+          const title = item.title || 'KnighTPlayzZz video';
+          const pubDate = item.pubDate ? new Date(item.pubDate).toLocaleDateString() : '';
+
+          html += `
+            <div class="video-card">
+              <div class="video-thumb">
+                ${thumb ? `<img src="${thumb}" alt="${title}" loading="lazy">` : `<div style="background:#1a1a1a; width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:2.5rem; color:var(--accent);"><i class="fab fa-youtube"></i></div>`}
+              </div>
+              <div class="video-info">
+                <h4><a href="${link}" target="_blank">${title}</a></h4>
+                <div class="video-meta">
+                  <span><i class="fas fa-calendar"></i> ${pubDate || 'recent'}</span>
+                  <span><i class="fas fa-play-circle"></i> watch</span>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        container.innerHTML = html;
+      }
+
+    })();
+  </script>
+</body>
+</html>
