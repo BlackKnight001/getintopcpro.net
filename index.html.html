@@ -9,14 +9,14 @@
   <style>
     /* ----- CSS variables – dark charcoal with #3A9D5B accent ----- */
     :root {
-      --bg-primary: #1B1C1D;      /* overall dark charcoal */
-      --bg-center: #151515;       /* darkest center */
-      --bg-bottom: #222322;       /* slightly lighter bottom edge */
+      --bg-primary: #1B1C1D;
+      --bg-center: #151515;
+      --bg-bottom: #222322;
       --bg-glass: rgba(27, 28, 29, 0.75);
       --text-primary: #f0f0f0;
       --text-secondary: #b0b0b0;
-      --accent: #3A9D5B;          /* vibrant green from center pixel */
-      --accent-hover: #3CA05F;    /* slightly brighter green */
+      --accent: #3A9D5B;
+      --accent-hover: #3CA05F;
       --accent-glow: rgba(58, 157, 91, 0.4);
       --card-bg: rgba(30, 30, 30, 0.7);
       --border-glass: rgba(255, 255, 255, 0.06);
@@ -36,35 +36,14 @@
       line-height: 1.6;
       scroll-behavior: smooth;
       min-height: 100vh;
-      /* gradient: center dark -> bottom lighter */
       background: radial-gradient(ellipse at 50% 40%, #151515 0%, #1B1C1D 60%, #222322 100%);
       background-attachment: fixed;
-    }
-
-    /* ----- Announcement Bar ----- */
-    .announcement-bar {
-      background: var(--accent);
-      color: #0b0b0b;
-      text-align: center;
-      padding: 10px 20px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      position: relative;
-      z-index: 1000;
-    }
-    .announcement-bar a {
-      color: #0b0b0b;
-      text-decoration: underline;
-      font-weight: 700;
-    }
-    .announcement-bar i {
-      margin-right: 6px;
     }
 
     /* ----- glass-morphism navbar (fixed) ----- */
     .navbar {
       position: fixed;
-      top: 40px; /* offset for announcement bar */
+      top: 0;
       left: 0;
       width: 100%;
       z-index: 999;
@@ -85,22 +64,15 @@
       font-weight: 700;
       letter-spacing: 1px;
       color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
     }
     .logo span {
       color: var(--accent);
     }
-    .logo-badge {
-      font-size: 0.65rem;
-      background: var(--accent);
-      color: #0b0b0b;
-      padding: 3px 8px;
-      border-radius: 12px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
     }
 
     .nav-links {
@@ -133,22 +105,109 @@
     .nav-links a:hover::after {
       width: 100%;
     }
-    .nav-links .nav-highlight {
-      background: var(--accent);
-      color: #0b0b0b !important;
-      padding: 0.5rem 1.2rem;
-      border-radius: 25px;
-      font-weight: 700;
-    }
-    .nav-links .nav-highlight:hover {
-      background: var(--accent-hover);
-      color: #0b0b0b !important;
-    }
-    .nav-links .nav-highlight::after {
-      display: none;
+
+    /* ----- 3-DOT DROPDOWN MENU ----- */
+    .dropdown {
+      position: relative;
+      display: inline-block;
     }
 
-    /* hamburger (mobile) */
+    .dropdown-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.8rem;
+      cursor: pointer;
+      padding: 0 8px;
+      transition: 0.3s;
+      line-height: 1;
+    }
+    .dropdown-btn:hover {
+      color: var(--accent);
+      transform: rotate(90deg);
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 100%;
+      min-width: 280px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 0.8rem 0;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+      margin-top: 10px;
+      z-index: 1000;
+    }
+
+    .dropdown-content.show {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dropdown-content .dropdown-item {
+      display: block;
+      padding: 0.7rem 1.5rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .dropdown-content .dropdown-item:hover {
+      background: rgba(58, 157, 91, 0.15);
+      color: var(--accent);
+    }
+
+    .dropdown-content .dropdown-item i {
+      color: var(--accent);
+      width: 22px;
+      margin-right: 10px;
+      text-align: center;
+    }
+
+    .dropdown-divider {
+      height: 1px;
+      background: var(--border-glass);
+      margin: 0.4rem 1rem;
+    }
+
+    .dropdown-label {
+      padding: 0.4rem 1.5rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-secondary);
+      opacity: 0.6;
+    }
+
+    .dropdown-item.custom-link {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .dropdown-item.custom-link:hover {
+      background: rgba(58, 157, 91, 0.2);
+      color: var(--accent-hover);
+    }
+    .dropdown-item.custom-link i {
+      color: var(--accent);
+    }
+
+    /* ----- hamburger (mobile) ----- */
     .hamburger {
       display: none;
       flex-direction: column;
@@ -167,14 +226,7 @@
       transition: 0.3s;
     }
 
-    /* --- responsive nav --- */
     @media (max-width: 768px) {
-      .navbar {
-        top: 0;
-      }
-      .announcement-bar {
-        display: none;
-      }
       .hamburger {
         display: flex;
       }
@@ -201,6 +253,10 @@
         opacity: 1;
         pointer-events: all;
       }
+      .dropdown-content {
+        right: -20px;
+        min-width: 240px;
+      }
     }
 
     /* ----- sections ----- */
@@ -210,7 +266,6 @@
       margin: 0 auto;
     }
 
-    /* hero */
     .hero {
       min-height: 90vh;
       display: flex;
@@ -221,7 +276,6 @@
       background: transparent;
       border-bottom: 1px solid #2a2a2a;
       margin-bottom: 1rem;
-      margin-top: 80px;
     }
     .hero h1 {
       font-size: 3.8rem;
@@ -238,35 +292,10 @@
       font-size: 1.3rem;
       max-width: 650px;
       color: var(--text-secondary);
-      margin-bottom: 1.5rem;
+      margin-bottom: 2rem;
     }
     .hero p strong {
       color: var(--accent);
-    }
-    .hero-promo {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      margin-bottom: 2rem;
-      padding: 1rem 1.5rem;
-      background: rgba(58, 157, 91, 0.1);
-      border: 1px solid var(--accent);
-      border-radius: 15px;
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      flex-wrap: wrap;
-    }
-    .hero-promo i {
-      color: var(--accent);
-      font-size: 1.3rem;
-    }
-    .hero-promo a {
-      color: var(--accent);
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .hero-promo a:hover {
-      text-decoration: underline;
     }
     .hero-buttons {
       display: flex;
@@ -311,7 +340,6 @@
       font-size: 1.1rem;
     }
 
-    /* headings */
     .section-title {
       font-size: 2.2rem;
       font-weight: 700;
@@ -324,45 +352,6 @@
       color: var(--accent);
     }
 
-    /* ----- custom CTA section ----- */
-    .cta-section {
-      background: linear-gradient(135deg, rgba(58, 157, 91, 0.15), rgba(58, 157, 91, 0.05));
-      border: 1px solid var(--accent);
-      border-radius: 20px;
-      padding: 2.5rem;
-      text-align: center;
-      margin: 2rem auto;
-      max-width: 900px;
-    }
-    .cta-section h3 {
-      font-size: 1.8rem;
-      color: var(--text-primary);
-      margin-bottom: 0.8rem;
-    }
-    .cta-section h3 i {
-      color: var(--accent);
-    }
-    .cta-section p {
-      color: var(--text-secondary);
-      margin-bottom: 1.5rem;
-    }
-    .cta-section .btn-cta {
-      background: var(--accent);
-      color: #0b0b0b;
-      padding: 1rem 3rem;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 1.1rem;
-      text-decoration: none;
-      display: inline-block;
-      transition: 0.3s;
-    }
-    .cta-section .btn-cta:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 30px var(--accent-glow);
-    }
-
-    /* ----- video feed (rss2json) ----- */
     .video-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -429,7 +418,6 @@
       margin-right: 4px;
     }
 
-    /* about & stats */
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -468,34 +456,7 @@
     .about-text strong {
       color: var(--text-primary);
     }
-    .about-text .accent-text {
-      color: var(--accent);
-    }
-    .about-links {
-      margin-top: 1.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .about-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-      padding: 0.5rem 1rem;
-      border: 1px solid var(--accent);
-      border-radius: 25px;
-      transition: 0.3s;
-      font-size: 0.9rem;
-    }
-    .about-link:hover {
-      background: var(--accent);
-      color: #0b0b0b;
-    }
 
-    /* contact form */
     .contact-form {
       max-width: 640px;
       margin: 0 auto;
@@ -561,28 +522,67 @@
       margin-right: 8px;
     }
 
-    /* footer */
+    /* ----- BANNER SECTION (bottom of page) ----- */
+    .banner-section {
+      text-align: center;
+      padding: 2rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .banner-section .banner-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .banner-section .banner-container a {
+      display: inline-block;
+      transition: 0.3s ease;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-glass);
+    }
+    .banner-section .banner-container a:hover {
+      transform: scale(1.03);
+      border-color: var(--accent);
+      box-shadow: 0 0 30px var(--accent-glow);
+    }
+    .banner-section .banner-container img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    .banner-text-link {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.8rem 2rem;
+      border: 2px solid var(--accent);
+      border-radius: 50px;
+      transition: 0.3s ease;
+      margin-bottom: 1.5rem;
+      background: rgba(58, 157, 91, 0.05);
+    }
+    .banner-text-link:hover {
+      background: var(--accent);
+      color: #0b0b0b;
+      transform: scale(1.05);
+      box-shadow: 0 0 30px var(--accent-glow);
+    }
+    .banner-text-link i {
+      margin-right: 8px;
+    }
+
     .footer {
       text-align: center;
       padding: 2.5rem 2rem;
       border-top: 1px solid #222;
-      margin-top: 2rem;
-    }
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-    .footer-links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.9rem;
-      transition: 0.25s;
-    }
-    .footer-links a:hover {
-      color: var(--accent);
+      margin-top: 0rem;
     }
     .social-icons {
       display: flex;
@@ -612,46 +612,20 @@
       color: var(--accent);
     }
 
-    /* floating action button */
-    .fab-float {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      background: var(--accent);
-      color: #0b0b0b;
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      box-shadow: 0 4px 20px var(--accent-glow);
-      z-index: 998;
-      transition: 0.3s;
-      text-decoration: none;
-      font-weight: 700;
-    }
-    .fab-float:hover {
-      transform: scale(1.1);
-      box-shadow: 0 6px 30px var(--accent-glow);
-    }
-
-    /* utilities */
     .text-center { text-align: center; }
     .mt-2 { margin-top: 1.8rem; }
 
-    /* mobile */
     @media (max-width: 768px) {
       .hero h1 { font-size: 2.7rem; }
       .hero p { font-size: 1.1rem; }
-      .hero { margin-top: 60px; }
       .about-grid { grid-template-columns: 1fr; }
       .stats { grid-template-columns: repeat(3, 1fr); }
       .contact-form { padding: 1.8rem; }
       .section-title { font-size: 1.8rem; }
       .video-grid { grid-template-columns: 1fr; }
-      .cta-section { padding: 1.5rem; }
+      .banner-section .banner-container {
+        flex-direction: column;
+      }
     }
     @media (max-width: 480px) {
       .hero h1 { font-size: 2.1rem; }
@@ -661,67 +635,92 @@
 </head>
 <body>
 
-  <!-- Announcement Bar (custom text/link) -->
-  <div class="announcement-bar">
-    <i class="fas fa-bullhorn"></i> 
-    🎮 <strong>LIVE NOW:</strong> Join our tournament stream! 
-    <a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank">
-      Watch here <i class="fas fa-arrow-right"></i>
-    </a>
-  </div>
-
-  <!-- fixed glass navbar -->
+  <!-- ============================================================ -->
+  <!--  FIXED NAVBAR WITH 3-DOT DROPDOWN                           -->
+  <!-- ============================================================ -->
   <nav class="navbar" role="navigation">
-    <div class="logo">
-      <span>Am</span>Black<span>KnighT</span>
-      <span class="logo-badge">PRO</span>
+    <div class="logo"><span>Am</span>Black<span>KnighT</span></div>
+    
+    <div class="nav-right">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      
+      <!-- 3-DOT DROPDOWN -->
+      <div class="dropdown" id="dropdownMenu">
+        <button class="dropdown-btn" id="dropdownBtn" aria-label="Menu">
+          <i class="fas fa-ellipsis-v"></i>
+        </button>
+        <div class="dropdown-content" id="dropdownContent">
+          
+          <div class="dropdown-label">── quick links ──</div>
+          
+          <a href="https://exe.io/ref/amblackknight" target="_blank" class="dropdown-item custom-link">
+            <i class="fas fa-link"></i> exe.io/ref/amblackknight
+          </a>
+          
+          <a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank" class="dropdown-item">
+            <i class="fab fa-youtube"></i> YouTube Channel
+          </a>
+          
+          <!-- ✏️ Discord link updated -->
+          <a href="https://discord.gg/AtySzWru" target="_blank" class="dropdown-item">
+            <i class="fab fa-discord"></i> Discord Server
+          </a>
+          
+          <a href="#" target="_blank" class="dropdown-item">
+            <i class="fab fa-twitch"></i> Twitch Stream
+          </a>
+          
+          <div class="dropdown-divider"></div>
+          
+          <div class="dropdown-label">── info ──</div>
+          
+          <span class="dropdown-item" style="cursor:default; opacity:0.8;">
+            <i class="fas fa-info-circle"></i> Version 2.0
+          </span>
+          
+          <span class="dropdown-item" style="cursor:default; opacity:0.8;">
+            <i class="fas fa-calendar"></i> Updated: June 2026
+          </span>
+          
+          <div class="dropdown-divider"></div>
+          
+          <a href="#contact" class="dropdown-item">
+            <i class="fas fa-envelope"></i> Contact Us
+          </a>
+          
+          <a href="#" class="dropdown-item">
+            <i class="fas fa-file-alt"></i> Privacy Policy
+          </a>
+          
+        </div>
+      </div>
+      
+      <button class="hamburger" id="hamburger" aria-label="menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-    <button class="hamburger" id="hamburger" aria-label="menu">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#hero">Home</a></li>
-      <li><a href="#videos">Videos</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <!-- Custom nav link -->
-      <li><a href="#join" class="nav-highlight">Join Community</a></li>
-    </ul>
   </nav>
 
-  <!-- HERO section -->
+  <!-- ============================================================ -->
+  <!--  HERO SECTION                                                -->
+  <!-- ============================================================ -->
   <section id="hero" class="hero">
     <h1>Am<span class="highlight">BlackKnighT</span></h1>
     <p>Competitive gaming &amp; esports — strategies, tournaments, and the thrill of victory. <br>Welcome to <strong>KnighTPlayzZz</strong>.</p>
-    
-    <!-- Custom promo text/link in hero -->
-    <div class="hero-promo">
-      <i class="fas fa-trophy"></i>
-      <span>Next tournament starts in 2 days! 
-        <a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank">Register now →</a>
-      </span>
-    </div>
-    
     <div class="hero-buttons">
       <a href="#videos" class="btn btn-primary"><i class="fab fa-youtube"></i> Latest Plays</a>
       <a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank" class="btn btn-outline"><i class="fab fa-youtube"></i> Subscribe</a>
     </div>
   </section>
 
-  <!-- Custom CTA Section (between hero and videos) -->
-  <section id="join" class="cta-section">
-    <h3><i class="fas fa-users"></i> Join the KnighTPlayzZz Army</h3>
-    <p>Get exclusive access to strategies, behind-the-scenes content, and connect with fellow gamers.</p>
-    <a href="https://discord.gg/YOUR-DISCORD-LINK" target="_blank" class="btn-cta">
-      <i class="fab fa-discord"></i> Join Our Discord
-    </a>
-    <p style="margin-top: 1rem; font-size: 0.85rem;">
-      Already a member? 
-      <a href="#" style="color: var(--accent);">Check your perks →</a>
-    </p>
-  </section>
-
-  <!-- VIDEO FEED -->
+  <!-- ============================================================ -->
+  <!--  VIDEO FEED                                                  -->
+  <!-- ============================================================ -->
   <section id="videos">
     <h2 class="section-title"><i class="fab fa-youtube"></i> latest videos</h2>
     <div id="videoContainer" class="video-grid">
@@ -729,26 +728,15 @@
     </div>
   </section>
 
-  <!-- ABOUT + stats -->
+  <!-- ============================================================ -->
+  <!--  ABOUT + STATS                                               -->
+  <!-- ============================================================ -->
   <section id="about">
     <h2 class="section-title">about the channel</h2>
     <div class="about-grid">
       <div class="about-text">
         <p><strong>KnighTPlayzZz</strong> is the ultimate hub for competitive gamers and esports enthusiasts. From pro strategies to community tournaments, we bring the heat. Join our vibrant community and level up your game.</p>
         <p style="margin-top: 1.2rem;"><i class="fas fa-gamepad" style="color:var(--accent);"></i> &nbsp; AmBlackKnighT · competitive gaming · esports</p>
-        
-        <!-- Custom links in about section -->
-        <div class="about-links">
-          <a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank" class="about-link">
-            <i class="fas fa-play-circle"></i> More Videos
-          </a>
-          <a href="#" class="about-link">
-            <i class="fas fa-tshirt"></i> Merch Store
-          </a>
-          <a href="#" class="about-link">
-            <i class="fas fa-star"></i> Become a Sponsor
-          </a>
-        </div>
       </div>
       <div class="stats">
         <div class="stat-item"><span class="stat-number">12.5K</span><span class="stat-label">Subscribers</span></div>
@@ -758,7 +746,9 @@
     </div>
   </section>
 
-  <!-- CONTACT form -->
+  <!-- ============================================================ -->
+  <!--  CONTACT FORM                                                -->
+  <!-- ============================================================ -->
   <section id="contact">
     <h2 class="section-title">contact</h2>
     <div class="contact-form">
@@ -777,53 +767,73 @@
         </div>
         <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Send</button>
       </form>
-      <!-- Custom text below form -->
-      <p style="text-align: center; margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
-        <i class="fas fa-clock" style="color: var(--accent);"></i> 
-        Response time: usually within 24 hours | 
-        <a href="#" style="color: var(--accent);">Business inquiries</a>
-      </p>
     </div>
   </section>
 
-  <!-- FOOTER with extra links -->
-  <footer class="footer">
-    <!-- Custom footer links -->
-    <div class="footer-links">
-      <a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank">YouTube</a>
-      <a href="#">Merchandise</a>
-      <a href="#">Sponsorships</a>
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Service</a>
-      <a href="#">FAQ</a>
-    </div>
+  <!-- ============================================================ -->
+  <!--  📢 BANNER SECTION (bottom of page, above footer)           -->
+  <!-- ============================================================ -->
+  <section class="banner-section">
+    <h2 class="section-title"><i class="fas fa-ad"></i> sponsors</h2>
     
+    <a href="https://exe.io/ref/amblackknight" target="_blank" class="banner-text-link">
+      <i class="fas fa-external-link-alt"></i> exe.io/ref/amblackknight
+    </a>
+    
+    <div class="banner-container">
+      
+      <a href="https://exe.io/ref/amblackknight" target="_blank">
+        <img src="https://exe.io/img/ref/r1.gif" alt="CuT URLs - Earn money by shortening links with the highest CPMs Ever!" title="CuT URLs - Earn money by shortening links with the highest CPMs Ever!" />
+      </a>
+      
+      <a href="https://exe.io/ref/amblackknight" target="_blank">
+        <img src="https://exe.io/img/ref/r4.png" alt="CuT URLs - Earn money by shortening links with the highest CPMs Ever!" title="CuT URLs - Earn money by shortening links with the highest CPMs Ever!" />
+      </a>
+      
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!--  FOOTER                                                      -->
+  <!-- ============================================================ -->
+  <footer class="footer">
     <div class="social-icons">
       <a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
       <a href="#" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
       <a href="#" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
       <a href="#" target="_blank" aria-label="Twitch"><i class="fab fa-twitch"></i></a>
-      <a href="#" target="_blank" aria-label="Discord"><i class="fab fa-discord"></i></a>
+      <!-- ✏️ Discord link updated in footer too -->
+      <a href="https://discord.gg/AtySzWru" target="_blank" aria-label="Discord"><i class="fab fa-discord"></i></a>
     </div>
-    
     <p>&copy; 2026 <span>AmBlackKnighT</span> · KnighTPlayzZz · built with <i class="fas fa-heart heart"></i></p>
-    
-    <!-- Custom text in footer -->
-    <p style="margin-top: 0.8rem; font-size: 0.8rem; color: var(--text-secondary);">
-      <i class="fas fa-map-marker-alt" style="color: var(--accent);"></i> 
-      Gaming worldwide | 
-      <a href="#" style="color: var(--accent);">Partner with us</a>
-    </p>
   </footer>
-
-  <!-- Floating Action Button (custom link) -->
-  <a href="https://discord.gg/YOUR-DISCORD-LINK" target="_blank" class="fab-float" title="Join Discord">
-    <i class="fab fa-discord"></i>
-  </a>
 
   <script>
     (function() {
       "use strict";
+
+      // ----- DROPDOWN toggle -----
+      const dropdownBtn = document.getElementById('dropdownBtn');
+      const dropdownContent = document.getElementById('dropdownContent');
+
+      if (dropdownBtn && dropdownContent) {
+        dropdownBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          dropdownContent.classList.toggle('show');
+        });
+
+        document.addEventListener('click', function(e) {
+          if (!dropdownBtn.contains(e.target) && !dropdownContent.contains(e.target)) {
+            dropdownContent.classList.remove('show');
+          }
+        });
+
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') {
+            dropdownContent.classList.remove('show');
+          }
+        });
+      }
 
       // ----- HAMBURGER toggle -----
       const hamburger = document.getElementById('hamburger');
@@ -845,7 +855,7 @@
         });
       }
 
-      // ----- RSS to JSON: fetch latest 3 videos from channel -----
+      // ----- RSS to JSON: fetch latest 3 videos -----
       const RSS_URL = `https://www.youtube.com/feeds/videos.xml?user=KnighTPlayzZz001`;
       const API_URL = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(RSS_URL)}`;
 
