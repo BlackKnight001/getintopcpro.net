@@ -21,6 +21,11 @@
       --card-bg: rgba(30, 30, 30, 0.7);
       --border-glass: rgba(255, 255, 255, 0.06);
       --shadow-heavy: 0 12px 40px rgba(0, 0, 0, 0.7);
+      /* Red box colors */
+      --red-bg: rgba(180, 40, 40, 0.15);
+      --red-border: #cc3333;
+      --red-text: #ff5555;
+      --red-hover: rgba(200, 50, 50, 0.25);
     }
 
     * {
@@ -154,27 +159,31 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* ----- ALL DROPDOWN ITEMS - RED BOX STYLE ----- */
     .dropdown-content .dropdown-item {
       display: block;
       padding: 0.7rem 1.5rem;
-      color: var(--text-primary);
+      color: var(--red-text) !important;
       text-decoration: none;
       font-size: 0.95rem;
       transition: 0.2s;
       border: none;
-      background: transparent;
+      background: var(--red-bg);
       width: 100%;
       text-align: left;
       cursor: pointer;
+      border-left: 3px solid var(--red-border);
+      margin: 2px 0;
     }
 
     .dropdown-content .dropdown-item:hover {
-      background: rgba(58, 157, 91, 0.15);
-      color: var(--accent);
+      background: var(--red-hover) !important;
+      color: #ff7777 !important;
+      border-left-color: #ff5555;
     }
 
     .dropdown-content .dropdown-item i {
-      color: var(--accent);
+      color: var(--red-text) !important;
       width: 22px;
       margin-right: 10px;
       text-align: center;
@@ -191,20 +200,8 @@
       font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: var(--text-secondary);
-      opacity: 0.6;
-    }
-
-    .dropdown-item.custom-link {
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .dropdown-item.custom-link:hover {
-      background: rgba(58, 157, 91, 0.2);
-      color: var(--accent-hover);
-    }
-    .dropdown-item.custom-link i {
-      color: var(--accent);
+      color: var(--red-text) !important;
+      opacity: 0.7;
     }
 
     /* ----- hamburger (mobile) ----- */
@@ -266,16 +263,15 @@
       margin: 0 auto;
     }
 
+    /* ----- THE MAIN HERO STYLE ----- */
     .hero {
-      min-height: 90vh;
+      min-height: 30vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: flex-start;
-      padding: 2rem 2rem 2rem 2rem;
+      padding: 1rem 2rem;
       background: transparent;
-      border-bottom: 1px solid #2a2a2a;
-      margin-bottom: 1rem;
     }
     .hero h1 {
       font-size: 3.8rem;
@@ -290,9 +286,9 @@
     }
     .hero p {
       font-size: 1.3rem;
-      max-width: 650px;
+      max-width: 900px;
       color: var(--text-secondary);
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
     }
     .hero p strong {
       color: var(--accent);
@@ -350,72 +346,6 @@
     }
     .section-title i {
       color: var(--accent);
-    }
-
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-      margin-top: 1rem;
-    }
-    .video-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(4px);
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid var(--border-glass);
-      transition: 0.3s ease;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
-    }
-    .video-card:hover {
-      transform: scale(1.02) translateY(-6px);
-      border-color: var(--accent);
-      box-shadow: 0 16px 40px rgba(0,0,0,0.7);
-    }
-    .video-thumb {
-      width: 100%;
-      aspect-ratio: 16/9;
-      background: #1e1e1e;
-      position: relative;
-      overflow: hidden;
-    }
-    .video-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: 0.3s;
-    }
-    .video-card:hover .video-thumb img {
-      transform: scale(1.03);
-    }
-    .video-info {
-      padding: 1.2rem 1.2rem 1.5rem;
-    }
-    .video-info h4 {
-      font-size: 1.1rem;
-      margin-bottom: 0.4rem;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .video-info a {
-      color: var(--text-primary);
-      text-decoration: none;
-    }
-    .video-info a:hover {
-      color: var(--accent);
-    }
-    .video-meta {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      display: flex;
-      gap: 1rem;
-      margin-top: 0.5rem;
-    }
-    .video-meta i {
-      color: var(--accent);
-      margin-right: 4px;
     }
 
     .about-grid {
@@ -622,7 +552,6 @@
       .stats { grid-template-columns: repeat(3, 1fr); }
       .contact-form { padding: 1.8rem; }
       .section-title { font-size: 1.8rem; }
-      .video-grid { grid-template-columns: 1fr; }
       .banner-section .banner-container {
         flex-direction: column;
       }
@@ -658,44 +587,45 @@
           
           <div class="dropdown-label">── quick links ──</div>
           
-          <a href="https://exe.io/ref/amblackknight" target="_blank" class="dropdown-item custom-link">
-            <i class="fas fa-link"></i> exe.io/ref/amblackknight
+          <a href="https://your-website.com" target="_blank" class="dropdown-item">
+            <i class="fas fa-globe"></i> My Website
           </a>
+          
+          <a href="https://your-profile.com" target="_blank" class="dropdown-item">
+            <i class="fas fa-user"></i> My Profile
+          </a>
+          
+          <a href="https://your-settings.com" target="_blank" class="dropdown-item">
+            <i class="fas fa-cog"></i> Settings
+          </a>
+          
+          <div class="dropdown-divider"></div>
+          
+          <div class="dropdown-label">── social ──</div>
           
           <a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank" class="dropdown-item">
-            <i class="fab fa-youtube"></i> YouTube Channel
+            <i class="fab fa-youtube"></i> YouTube
           </a>
           
-          <!-- ✏️ Discord link updated -->
           <a href="https://discord.gg/AtySzWru" target="_blank" class="dropdown-item">
-            <i class="fab fa-discord"></i> Discord Server
+            <i class="fab fa-discord"></i> Discord
           </a>
           
-          <a href="#" target="_blank" class="dropdown-item">
-            <i class="fab fa-twitch"></i> Twitch Stream
+          <a href="https://twitch.tv/yourchannel" target="_blank" class="dropdown-item">
+            <i class="fab fa-twitch"></i> Twitch
           </a>
           
           <div class="dropdown-divider"></div>
           
           <div class="dropdown-label">── info ──</div>
           
-          <span class="dropdown-item" style="cursor:default; opacity:0.8;">
+          <span class="dropdown-item" style="cursor:default;">
             <i class="fas fa-info-circle"></i> Version 2.0
           </span>
           
-          <span class="dropdown-item" style="cursor:default; opacity:0.8;">
+          <span class="dropdown-item" style="cursor:default;">
             <i class="fas fa-calendar"></i> Updated: June 2026
           </span>
-          
-          <div class="dropdown-divider"></div>
-          
-          <a href="#contact" class="dropdown-item">
-            <i class="fas fa-envelope"></i> Contact Us
-          </a>
-          
-          <a href="#" class="dropdown-item">
-            <i class="fas fa-file-alt"></i> Privacy Policy
-          </a>
           
         </div>
       </div>
@@ -707,24 +637,45 @@
   </nav>
 
   <!-- ============================================================ -->
-  <!--  HERO SECTION                                                -->
+  <!--  SECTION 1: AmBlackKnighT (Updated Button)                   -->
   <!-- ============================================================ -->
   <section id="hero" class="hero">
     <h1>Am<span class="highlight">BlackKnighT</span></h1>
-    <p>Competitive gaming &amp; esports — strategies, tournaments, and the thrill of victory. <br>Welcome to <strong>KnighTPlayzZz</strong>.</p>
+    <p>Welcome to AmBlackKnighT.</p>
     <div class="hero-buttons">
-      <a href="#videos" class="btn btn-primary"><i class="fab fa-youtube"></i> Latest Plays</a>
+      <a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank" class="btn btn-primary"><i class="fab fa-youtube"></i> Visit Channel</a>
       <a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank" class="btn btn-outline"><i class="fab fa-youtube"></i> Subscribe</a>
     </div>
   </section>
 
   <!-- ============================================================ -->
-  <!--  VIDEO FEED                                                  -->
+  <!--  SECTION 2: KnighTPlayzZz                                    -->
   <!-- ============================================================ -->
-  <section id="videos">
-    <h2 class="section-title"><i class="fab fa-youtube"></i> latest videos</h2>
-    <div id="videoContainer" class="video-grid">
-      <div class="text-center" style="grid-column:1/-1; color: var(--text-secondary);">Loading videos …</div>
+  <section class="hero">
+    <h1><span class="highlight">KnighTPlayzZz</span></h1>
+    
+    <p>Welcome to <strong>KnighTPlayzZz</strong>, the ultimate hub for competitive gamers and esports enthusiasts! Whether you're a seasoned pro or an aspiring competitor, our channel is dedicated to bringing you the best in gaming competitions, strategies, and community-driven tournaments. Join our vibrant community to stay updated on the latest esports events, sharpen your skills with expert tips, and connect with fellow gamers who share your passion for winning. Get ready to level your game and dominate the leaderboards with <strong>KnighTPlayzZz</strong>! Let's compete, conquer, and celebrate the thrill of victory together ❤</p>
+    
+    <p>Welcome to my channel! 🎮🔥<br>
+    Here you’ll find exciting gaming and fun reaction videos that will keep you entertained.<br>
+    Don’t forget to SUBSCRIBE and press the bell icon so you never miss an update! 🔔<br>
+    ❤️❤️ Thank you for your support ❤️❤️</p>
+
+    <div class="hero-buttons">
+      <a href="https://www.youtube.com/channel/UCY33QguWZxV3iZ0HsRmk-Eg" target="_blank" class="btn btn-primary"><i class="fab fa-youtube"></i> Visit Channel</a>
+      <a href="https://www.youtube.com/channel/UCY33QguWZxV3iZ0HsRmk-Eg" target="_blank" class="btn btn-outline"><i class="fas fa-external-link-alt"></i> Watch Now</a>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!--  SECTION 3: ZXR Blacky                                       -->
+  <!-- ============================================================ -->
+  <section class="hero">
+    <h1><span class="highlight">ZXR Blacky</span></h1>
+
+    <div class="hero-buttons">
+      <a href="https://www.youtube.com/channel/UCW1upVgMnyFpBz3s7hP7quA" target="_blank" class="btn btn-primary"><i class="fab fa-youtube"></i> Visit ZXR Blacky</a>
+      <a href="https://www.youtube.com/channel/UCW1upVgMnyFpBz3s7hP7quA" target="_blank" class="btn btn-outline"><i class="fas fa-external-link-alt"></i> Watch Now</a>
     </div>
   </section>
 
@@ -802,127 +753,10 @@
       <a href="#" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
       <a href="#" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
       <a href="#" target="_blank" aria-label="Twitch"><i class="fab fa-twitch"></i></a>
-      <!-- ✏️ Discord link updated in footer too -->
       <a href="https://discord.gg/AtySzWru" target="_blank" aria-label="Discord"><i class="fab fa-discord"></i></a>
     </div>
     <p>&copy; 2026 <span>AmBlackKnighT</span> · KnighTPlayzZz · built with <i class="fas fa-heart heart"></i></p>
   </footer>
 
-  <script>
-    (function() {
-      "use strict";
-
-      // ----- DROPDOWN toggle -----
-      const dropdownBtn = document.getElementById('dropdownBtn');
-      const dropdownContent = document.getElementById('dropdownContent');
-
-      if (dropdownBtn && dropdownContent) {
-        dropdownBtn.addEventListener('click', function(e) {
-          e.stopPropagation();
-          dropdownContent.classList.toggle('show');
-        });
-
-        document.addEventListener('click', function(e) {
-          if (!dropdownBtn.contains(e.target) && !dropdownContent.contains(e.target)) {
-            dropdownContent.classList.remove('show');
-          }
-        });
-
-        document.addEventListener('keydown', function(e) {
-          if (e.key === 'Escape') {
-            dropdownContent.classList.remove('show');
-          }
-        });
-      }
-
-      // ----- HAMBURGER toggle -----
-      const hamburger = document.getElementById('hamburger');
-      const navLinks = document.getElementById('navLinks');
-      if (hamburger && navLinks) {
-        hamburger.addEventListener('click', function(e) {
-          e.stopPropagation();
-          navLinks.classList.toggle('active');
-        });
-        navLinks.querySelectorAll('a').forEach(link => {
-          link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-          });
-        });
-        document.addEventListener('click', function(e) {
-          if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
-            navLinks.classList.remove('active');
-          }
-        });
-      }
-
-      // ----- RSS to JSON: fetch latest 3 videos -----
-      const RSS_URL = `https://www.youtube.com/feeds/videos.xml?user=KnighTPlayzZz001`;
-      const API_URL = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(RSS_URL)}`;
-
-      const container = document.getElementById('videoContainer');
-
-      fetch(API_URL)
-        .then(res => {
-          if (!res.ok) throw new Error('Network error');
-          return res.json();
-        })
-        .then(data => {
-          if (data.status !== 'ok' || !data.items || data.items.length === 0) {
-            throw new Error('No items or invalid feed');
-          }
-          const items = data.items.slice(0, 3);
-          renderVideos(items);
-        })
-        .catch(err => {
-          console.warn('RSS fetch error, using fallback:', err);
-          container.innerHTML = `
-            <div class="video-card">
-              <div class="video-thumb" style="background:#222; display:flex; align-items:center; justify-content:center; color:var(--accent); font-size:3rem;"><i class="fab fa-youtube"></i></div>
-              <div class="video-info"><h4><a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank">Watch on YouTube</a></h4><div class="video-meta"><span><i class="fas fa-eye"></i> live</span><span><i class="fas fa-calendar"></i> now</span></div></div>
-            </div>
-            <div class="video-card">
-              <div class="video-thumb" style="background:#222; display:flex; align-items:center; justify-content:center; color:var(--accent); font-size:3rem;"><i class="fab fa-youtube"></i></div>
-              <div class="video-info"><h4><a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank">KnighTPlayzZz live</a></h4><div class="video-meta"><span><i class="fas fa-eye"></i> featured</span><span><i class="fas fa-calendar"></i> recent</span></div></div>
-            </div>
-            <div class="video-card">
-              <div class="video-thumb" style="background:#222; display:flex; align-items:center; justify-content:center; color:var(--accent); font-size:3rem;"><i class="fab fa-youtube"></i></div>
-              <div class="video-info"><h4><a href="https://www.youtube.com/@KnighTPlayzZz001" target="_blank">New video</a></h4><div class="video-meta"><span><i class="fas fa-eye"></i> upcoming</span><span><i class="fas fa-calendar"></i> soon</span></div></div>
-            </div>
-          `;
-        });
-
-      function renderVideos(items) {
-        let html = '';
-        items.forEach(item => {
-          let videoId = '';
-          if (item.guid) {
-            const match = item.guid.match(/(?:v=|youtu\.be\/|\/video\/)([a-zA-Z0-9_-]{11})/);
-            if (match) videoId = match[1];
-          }
-          const thumb = videoId ? `https://img.youtube.com/vi/${videoId}/mqdefault.jpg` : '';
-          const link = item.link || `https://www.youtube.com/@KnighTPlayzZz001`;
-          const title = item.title || 'KnighTPlayzZz video';
-          const pubDate = item.pubDate ? new Date(item.pubDate).toLocaleDateString() : '';
-
-          html += `
-            <div class="video-card">
-              <div class="video-thumb">
-                ${thumb ? `<img src="${thumb}" alt="${title}" loading="lazy">` : `<div style="background:#1a1a1a; width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:2.5rem; color:var(--accent);"><i class="fab fa-youtube"></i></div>`}
-              </div>
-              <div class="video-info">
-                <h4><a href="${link}" target="_blank">${title}</a></h4>
-                <div class="video-meta">
-                  <span><i class="fas fa-calendar"></i> ${pubDate || 'recent'}</span>
-                  <span><i class="fas fa-play-circle"></i> watch</span>
-                </div>
-              </div>
-            </div>
-          `;
-        });
-        container.innerHTML = html;
-      }
-
-    })();
-  </script>
 </body>
 </html>
